@@ -140,8 +140,9 @@ h2 { font-size: clamp(2.6rem, 6.4vw, 5.25rem); }
 .bert .hint {
   position: absolute;
   z-index: 1;
-  left: -13%;
-  top: 57%;
+  left: 0;
+  top: 0;
+  margin-top: 101%; /* of his width, so it always sits just above the hand */
   font: italic 900 clamp(1.05rem, 1.7vw, 1.5rem)/1 var(--display);
   color: #fff;
   rotate: -8deg;
@@ -294,7 +295,7 @@ h3 { font: italic 900 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--display); letter-sp
 .facts strong { font-weight: 600; }
 
 /* Film */
-.film { background: var(--ink); padding: clamp(3rem, 6vw, 5rem) var(--gutter); }
+.film { background: var(--lilac); padding: clamp(3rem, 6vw, 5rem) var(--gutter); }
 .film video { width: 100%; aspect-ratio: 16 / 9; background: var(--plum); }
 .film-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 3rem; margin-bottom: 1.8rem; }
 
@@ -318,7 +319,7 @@ h3 { font: italic 900 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--display); letter-sp
 dialog.box { border: 0; padding: 0; margin: auto; background: none; color: #fff; width: fit-content; max-width: none; max-height: none; }
 dialog.box::backdrop { background: rgb(58 12 130 / .95); }
 .box img { max-width: 94vw; max-height: 78svh; min-height: 40svh; margin: 0 auto; object-fit: contain; background: var(--back, var(--ink)); }
-.box-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding-top: 1rem; }
+.box-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding: 1rem .5rem 0; }
 .box-bar div { display: flex; gap: .8rem; }
 
 /* Story: the faint Bert wallpaper comes from the original site */
@@ -330,7 +331,7 @@ dialog.box::backdrop { background: rgb(58 12 130 / .95); }
   align-items: center;
   padding: clamp(4rem, 8vw, 7rem) var(--gutter);
 }
-.drop h2, .memes h2, .story h2 { color: var(--ink); }
+.film h2, .drop h2, .memes h2, .story h2 { color: var(--ink); }
 .story-copy > * + * { margin-top: 1.2rem; }
 .story .btn { margin-top: 1.8rem; }
 .proof { display: grid; gap: 1.2rem; justify-items: center; }
@@ -354,6 +355,14 @@ dialog.box::backdrop { background: rgb(58 12 130 / .95); }
 .foot ul { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
 .foot .risk { margin-top: 2rem; max-width: 44em; color: #fff; font-size: 1rem; }
 
+/* Small laptops: more room for the practice roll */
+@media (min-width: 901px) and (max-width: 1240px) {
+  .inks { background-position: calc(50% + 60px) 0; } /* keeps the bright logo off the heading */
+  .inks-in { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .roll { grid-template-columns: 44% minmax(0, 1fr); gap: 1.5rem; }
+  .roll .btn { padding-inline: 1.1em; font-size: 1.05rem; white-space: nowrap; }
+}
+
 /* Narrow screens */
 @media (max-width: 900px) {
   .top { gap: 1rem; }
@@ -367,7 +376,7 @@ dialog.box::backdrop { background: rgb(58 12 130 / .95); }
   .hero { background: linear-gradient(45deg, #8020fe 74%, #fff 112%); } /* later fade keeps the text readable */
   .bot { background: linear-gradient(135deg, #8020fe 62%, #fff 115%); }
   .bert { width: min(72%, 19rem); height: calc(min(72vw, 19rem) * 1.5); min-height: 0; margin-top: 1rem; }
-  .bert .hint { left: -16%; top: 55%; }
+  .bert .hint { left: -16%; top: 55%; margin-top: 0; }
   .stats dl { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.5rem; }
   .stats .src { margin: 0; grid-column: 1 / -1; align-self: start; }
   .inks { background-size: 1000px auto; background-position: -60px 0; } /* keeps the bright logos off the text */
