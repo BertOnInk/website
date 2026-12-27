@@ -185,6 +185,7 @@
     const t = tiles[at];
     boxImg.src = t.dataset.full;
     boxImg.alt = $("img", t).alt;
+    boxImg.style.background = getComputedStyle(t).backgroundColor;
     save.href = t.dataset.full;
     if (!box.open) box.showModal();
   };
