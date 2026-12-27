@@ -294,8 +294,8 @@ h3 { font: italic 900 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--display); letter-sp
 .facts strong { font-weight: 600; }
 
 /* Film */
-.film { background: #000; padding: clamp(3rem, 6vw, 5rem) var(--gutter); }
-.film video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.film { background: var(--ink); padding: clamp(3rem, 6vw, 5rem) var(--gutter); }
+.film video { width: 100%; aspect-ratio: 16 / 9; background: var(--plum); }
 .film-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 3rem; margin-bottom: 1.8rem; }
 
 /* Memes */
