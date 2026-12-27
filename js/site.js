@@ -214,7 +214,7 @@
 
   /* ---------- Mailchimp sign-up, answered on the page ---------- */
   const form = $(".signup"), line = $(".msg-line");
-  form.addEventListener("submit", e => {
+  if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     if ($(".hp input", form).value) return;
     const btn = $("button", form), cb = "mc" + Date.now(), s = document.createElement("script");
