@@ -16,8 +16,7 @@ Inkscriptions and Bertdropper live in their own repos and are only linked from h
 
 ## Before you cancel Wix
 
-One image still loads from your Wix account, so it would disappear with it: the Inkscription #1 card.
-Save it as `images/inkscription-1.webp`, then change its `src` in `index.html` to that name.
+Nothing on this site loads from Wix any more. Wait until www.bertonink.com is showing this version, then cancel.
 
 ## The meme wall
 
