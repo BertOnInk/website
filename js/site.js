@@ -30,7 +30,7 @@
     const depth = x > 0 ? 1 - x * 0.85 : 1 - x * 2.4;
     for (const l of layers) {
       const n = +l.dataset.layer * depth;
-      l.setAttribute("transform", `translate(${(n * 28).toFixed(1)} ${(n * -29).toFixed(1)})`);
+      l.setAttribute("transform", `translate(${(n * 30.4).toFixed(1)} ${(n * -30.4).toFixed(1)})`);
     }
   };
   const tick = now => {

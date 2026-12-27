@@ -13,13 +13,14 @@
 }
 
 :root {
-  --ink: #7132f5;
-  --deep: #1d0b4a;
-  --night: #12062f;
+  --ink: #8020fe; /* the purple from the original site */
+  --glow: linear-gradient(45deg, #8020fe 57.9%, #fff 100%); /* and its gradient */
+  --deep: #160a3f;
+  --night: #0f0630;
   --yellow: #ffd426;
   --comb: #e23a26;
   --lilac: #eee8ff;
-  --lean: -10deg; /* the slant of the BERT wordmark, reused by every button and field */
+  --lean: -11deg; /* the slant of the BERT wordmark, reused by every button and field */
   --gutter: clamp(1.25rem, 4.5vw, 4.5rem);
   --display: "Jost", "Futura", "Trebuchet MS", sans-serif;
   --body: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
@@ -99,7 +100,7 @@ h2 { font-size: clamp(2.6rem, 6.4vw, 5.25rem); }
 .menu-btn { display: none; }
 
 /* Hero */
-.hero { position: relative; overflow: hidden; }
+.hero { position: relative; overflow: hidden; background: var(--glow); }
 .hero-in {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
@@ -108,7 +109,7 @@ h2 { font-size: clamp(2.6rem, 6.4vw, 5.25rem); }
   min-height: min(calc(100svh - 11.5rem), 54rem);
 }
 .hero-copy { position: relative; z-index: 2; align-self: center; padding: 1rem 0 3rem; }
-.wordmark { width: min(100%, 62rem); height: auto; overflow: visible; stroke: var(--night); stroke-width: 12; stroke-linejoin: round; }
+.wordmark { width: min(100%, 62rem); height: auto; overflow: visible; stroke: #0a0710; stroke-width: 22; stroke-linejoin: round; paint-order: stroke; fill-rule: evenodd; }
 .hero h1 { font-size: clamp(1.8rem, 3.5vw, 3.1rem); margin-top: 1.4rem; }
 .hero .lede { margin-top: .8rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1.6rem; }
@@ -116,8 +117,12 @@ h2 { font-size: clamp(2.6rem, 6.4vw, 5.25rem); }
 .bert {
   position: relative;
   z-index: 1;
-  align-self: end;
-  margin: 0 0 0 -3rem;
+  align-self: start;
+  justify-self: center;
+  width: min(92%, max(27rem, 25vw));
+  height: 0;
+  min-height: 100%;
+  margin: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -130,12 +135,12 @@ h2 { font-size: clamp(2.6rem, 6.4vw, 5.25rem); }
 }
 .bert:active { cursor: grabbing; }
 .bert:focus-visible { outline-offset: -8px; }
-.bert img { width: 100%; transform-origin: 50% 100%; will-change: transform; pointer-events: none; }
+.bert img { width: 100%; transform-origin: 50% 64%; will-change: transform; pointer-events: none; }
 .bert .hint {
   position: absolute;
   z-index: 1;
-  left: 5%;
-  top: 15%;
+  left: -13%;
+  top: 57%;
   font: italic 900 clamp(1.05rem, 1.7vw, 1.5rem)/1 var(--display);
   color: var(--yellow);
   rotate: -8deg;
@@ -173,7 +178,7 @@ h2 { font-size: clamp(2.6rem, 6.4vw, 5.25rem); }
   gap: clamp(1.5rem, 4vw, 4.5rem);
   align-items: end;
   padding-right: var(--gutter);
-  background: linear-gradient(90deg, transparent 20%, rgb(29 11 74 / .88) 55%);
+  background: linear-gradient(90deg, transparent 20%, rgb(30 8 96 / .82) 55%);
 }
 .inks-in > img { width: 100%; max-width: 44rem; margin-top: 4rem; }
 .inks-copy { align-self: center; padding: 5rem 0; }
@@ -275,7 +280,7 @@ h3 { font: italic 900 clamp(1.6rem, 3vw, 2.4rem)/1.1 var(--display); letter-spac
 .facts li:last-child { border-bottom: 2px solid #cdbdf7; }
 
 /* Bert Bot */
-.bot { background: var(--ink); overflow: hidden; }
+.bot { background: linear-gradient(-45deg, #8020fe 57.9%, #fff 100%); overflow: hidden; }
 .bot-in {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -306,7 +311,7 @@ h3 { font: italic 900 clamp(1.6rem, 3vw, 2.4rem)/1.1 var(--display); letter-spac
 .wall button:focus-visible { outline: 5px solid var(--comb); outline-offset: -5px; }
 
 dialog.box { border: 0; padding: 0; margin: auto; background: none; color: #fff; width: min(94vw, 78svh); max-width: none; max-height: none; }
-dialog.box::backdrop { background: rgb(18 6 47 / .93); }
+dialog.box::backdrop { background: rgb(15 6 48 / .93); }
 .box img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--ink); }
 .box-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding-top: 1rem; }
 .box-bar div { display: flex; gap: .8rem; }
@@ -354,11 +359,13 @@ dialog.box::backdrop { background: rgb(18 6 47 / .93); }
   .hero-in, .inks-in, .rarity-in, .drop-in, .bot-in, .story-in, .join-in { grid-template-columns: minmax(0, 1fr); }
   .hero-in { padding-right: var(--gutter); min-height: 0; }
   .hero-copy { padding: .5rem 0 0; }
-  .bert { margin: -1rem auto 0; width: min(86%, 25rem); }
-  .bert .hint { left: -6%; top: 20%; }
+  .hero { background: linear-gradient(45deg, #8020fe 74%, #fff 112%); } /* later fade keeps the text readable */
+  .bot { background: linear-gradient(135deg, #8020fe 62%, #fff 115%); }
+  .bert { width: min(72%, 19rem); height: calc(min(72vw, 19rem) * 1.5); min-height: 0; margin-top: 1rem; }
+  .bert .hint { left: -16%; top: 55%; }
   .stats dl { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.5rem; }
   .stats .src { margin: 0; grid-column: 1 / -1; align-self: start; }
-  .inks-in { padding-right: 0; gap: 0; background: rgb(29 11 74 / .78); }
+  .inks-in { padding-right: 0; gap: 0; background: rgb(30 8 96 / .74); }
   .inks-copy { order: -1; padding: 4rem var(--gutter) 0; }
   .inks-in > img { margin-top: 2rem; width: 88%; }
   .drop-copy, .bot-copy { padding: 4rem 0 0; }

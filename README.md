@@ -21,7 +21,6 @@ Save each one under the name shown, then change its `src` (and `data-full` on th
 
 | File | Picture |
 | --- | --- |
-| `images/bert.webp` | Bert portrait with a transparent background (the site icon) |
 | `images/bert-bot.webp` | Flying Bert with both fists out, transparent background |
 | `images/inkscription-1.webp` | Inkscription #1 card |
 | `images/i-present-bert.webp` | Telegram photo of the rubber chicken |
