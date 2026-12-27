@@ -10,14 +10,20 @@
   const INK_RPC = "https://rpc-gel.inkonchain.com";
 
   /* ---------- Phone menu ---------- */
-  const menuBtn = $(".menu-btn"), nav = $("#nav");
+  const menuBtn = $(".menu-btn"), nav = $("#nav"), bar = $(".top");
+  const paintBar = () => bar.classList.toggle("solid", scrollY > 8 || nav.classList.contains("open"));
+  addEventListener("scroll", paintBar, { passive: true });
+  paintBar();
   const setMenu = open => {
     nav.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.textContent = open ? "Close" : "Menu";
+    paintBar();
   };
   menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
   nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", e => { if (nav.classList.contains("open") && !bar.contains(e.target)) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
 
   /* ---------- Squeeze Bert ----------
      One spring drives both Bert's squash and the depth of the rainbow behind the wordmark. */
@@ -171,6 +177,12 @@
   });
   lore.addEventListener("input", () => { const p = $(".practice pre"); if (p) p.textContent = lore.value.trim() || "LONG LIVE BERT"; });
 
+  /* The odds start folded away on phones and stay open on bigger screens. */
+  const fold = $(".fold"), roomy = matchMedia("(min-width: 901px)");
+  const setFold = () => { fold.open = roomy.matches; };
+  roomy.addEventListener("change", setFold);
+  setFold();
+
   /* ---------- Music video ---------- */
   const film = $(".film video"), play = $(".play");
   play.addEventListener("click", () => { film.paused ? film.play() : film.pause(); });
@@ -179,6 +191,15 @@
 
   /* ---------- Meme viewer ---------- */
   const box = $(".box"), boxImg = $("img", box), save = $("[data-save]"), tiles = $$(".wall button");
+  /* Twelve memes to start with; the button brings out the rest. */
+  const wall = $(".wall"), more = $(".more");
+  wall.classList.add("short");
+  more.hidden = false;
+  $("button", more).addEventListener("click", () => {
+    wall.classList.remove("short");
+    more.hidden = true;
+    tiles[12].focus({ preventScroll: true });
+  });
   let at = 0;
   const open = i => {
     at = (i + tiles.length) % tiles.length;
@@ -195,7 +216,7 @@
   $("[data-close]").addEventListener("click", () => box.close());
   box.addEventListener("click", e => { if (e.target === box) box.close(); });
   box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") open(at - 1); if (e.key === "ArrowRight") open(at + 1); });
-  box.addEventListener("close", () => { boxImg.removeAttribute("src"); tiles[at].focus(); });
+  box.addEventListener("close", () => { boxImg.removeAttribute("src"); (tiles[at].offsetParent ? tiles[at] : $("button", more)).focus(); });
 
   /* ---------- Mailchimp sign-up, answered on the page ---------- */
   const form = $(".signup"), line = $(".msg-line");

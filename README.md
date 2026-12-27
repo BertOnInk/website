@@ -23,7 +23,8 @@ Nothing on this site loads from Wix any more. Wait until www.bertonink.com is sh
 - `images/memes/` holds the small pictures for the wall. `images/memes/full/` holds the full-size ones people save.
 - Each meme is one `<button>` line in `index.html`. To add one, copy a line and change the two file names and the `alt` text.
 - `class="wide"` makes a tile three by two, and `class="big"` makes it two by two.
-- `on-pink`, `on-green`, `on-orange`, `on-blue` or `on-ink` sets the color behind see-through art.
+- The first 12 show straight away and the rest appear with "Show all". Those 12 are arranged to fill the grid with no gaps, so if you swap one, keep the same shape.
+- See-through art gets the same purple behind it everywhere.
 
 ## Things you may want to edit
 
