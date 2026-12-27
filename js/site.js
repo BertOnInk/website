@@ -6,8 +6,6 @@
 
   const TOKEN = "0x62c99FAc20B33b5423fdf9226179e973A8353e36";
   const PAIR = "0xbe5f0cdf57fc2f9186a3187e59dedb1b7a02476b";
-  const BURN = "000000000000000000000000000000000000dead";
-  const INK_RPC = "https://rpc-gel.inkonchain.com";
 
   /* ---------- Phone menu ---------- */
   const menuBtn = $(".menu-btn"), nav = $("#nav"), bar = $(".top");
@@ -134,19 +132,7 @@
       stats.hidden = false;
     } catch { /* leave the strip as it is; it stays hidden if it never loaded */ }
   };
-  const loadBurn = async () => {
-    try {
-      const r = await fetch(INK_RPC, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: TOKEN, data: "0x70a08231" + BURN.padStart(64, "0") }, "latest"] })
-      });
-      const whole = BigInt((await r.json()).result) / 10n ** 18n;
-      $("[data-burned]").textContent = whole.toLocaleString("en-US") + " BERT";
-      $(".burn").hidden = false;
-    } catch { /* stays hidden */ }
-  };
-  loadStats(); loadBurn();
+  loadStats();
   setInterval(() => { if (!document.hidden) loadStats(); }, 60000);
 
   /* ---------- Practice roll: same rarity rules as the Inkscriptions app ---------- */

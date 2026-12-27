@@ -31,7 +31,7 @@ Nothing on this site loads from Wix any more. Wait until www.bertonink.com is sh
 - All wording is in `index.html`.
 - Colors are at the top of `css/style.css`.
 - After changing `css/style.css` or `js/site.js`, also change the code after `?v=` where `index.html` links to that file (any new letters will do). Otherwise visitors can keep the old version for about 10 minutes.
-- The token, pair and burn addresses are at the top of `js/site.js`.
+- The token and pair addresses are at the top of `js/site.js`.
 - To swap the video, replace `video/showstopper.mp4` and `video/showstopper-poster.webp`. Keep the video under 25 MB if you upload through the GitHub website.
 
 Fonts: Jost and Fredoka, both under the SIL Open Font License (see `fonts/`).
