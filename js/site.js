@@ -183,11 +183,19 @@
   roomy.addEventListener("change", setFold);
   setFold();
 
-  /* ---------- Music video ---------- */
-  const film = $(".film video"), play = $(".play");
-  play.addEventListener("click", () => { film.paused ? film.play() : film.pause(); });
-  film.addEventListener("play", () => { play.textContent = "Pause"; });
-  film.addEventListener("pause", () => { play.textContent = "Play the music video"; });
+  /* ---------- Music video ----------
+     One big button on the picture; the browser's own controls take over once it plays. */
+  const film = $(".film video"), play = $(".play"), screenBox = $(".film");
+  const curtain = up => {
+    play.hidden = !up;
+    film.controls = !up;
+    screenBox.classList.toggle("waiting", up);
+  };
+  const start = () => { curtain(false); film.play().catch(() => {}); film.focus({ preventScroll: true }); };
+  play.addEventListener("click", start);
+  film.addEventListener("click", () => { if (!play.hidden) start(); });
+  film.addEventListener("ended", () => { film.load(); curtain(true); });
+  curtain(true);
 
   /* ---------- Meme viewer ---------- */
   const box = $(".box"), boxImg = $("img", box), save = $("[data-save]"), tiles = $$(".wall button");
