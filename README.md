@@ -23,8 +23,6 @@ Save each one under the name shown, then change its `src` (and `data-full` on th
 | --- | --- |
 | `images/bert-bot.webp` | Flying Bert with both fists out, transparent background |
 | `images/inkscription-1.webp` | Inkscription #1 card |
-| `images/i-present-bert.webp` | Telegram photo of the rubber chicken |
-| `images/koller-message.webp` | Telegram message about Budapest |
 | `images/memes/street-bert.webp` | Bert in a beanie, shades and a purple track jacket on a city street |
 | `images/memes/usual-berts.webp` | Five Berts in suits lined up against a police height chart |
 | `images/memes/mirror-bert.webp` | Bert gazing at himself in a heart-shaped mirror beside the Ink logo |

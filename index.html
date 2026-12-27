@@ -90,7 +90,6 @@
 
 <section class="inks" id="inkscriptions">
   <div class="inks-in">
-    <img src="images/bert-inkscriber.webp" alt="Bert in a purple hoodie, engraving the Ink logo into a rock with a fountain pen" width="935" height="1000" loading="lazy">
     <div class="inks-copy">
       <h2>Inkscriptions</h2>
       <p class="sub">Burn BERT, ink history</p>
@@ -98,38 +97,39 @@
       <p class="measure">Every inkscription gets a rarity, from Common to Mythical, and you can mint yours as a high-resolution NFT to prove it's yours.</p>
       <a class="btn" href="https://inkscriptions.bertonink.com/" target="_blank" rel="noopener">Open Inkscriptions</a>
     </div>
-  </div>
-</section>
-
-<section class="rarity" aria-labelledby="rarity-h">
-  <div class="rarity-in">
-    <div>
-      <h3 id="rarity-h">The chain picks your rarity</h3>
-      <p class="measure">It comes from the last characters of your transaction hash, so you won't know what you've got until it lands.</p>
-      <table class="tiers">
-        <thead><tr><th scope="col">Rarity</th><th scope="col">Hash ends in</th><th scope="col">Odds</th></tr></thead>
-        <tbody>
-          <tr class="t-mythical"><th scope="row">Mythical</th><td>Three matching characters</td><td>1 in 256</td></tr>
-          <tr class="t-legendary"><th scope="row">Legendary</th><td>Two matching characters</td><td>1 in 17</td></tr>
-          <tr class="t-epic"><th scope="row">Epic</th><td>0 or f</td><td>1 in 9</td></tr>
-          <tr class="t-rare"><th scope="row">Rare</th><td>7, b or e</td><td>1 in 6</td></tr>
-          <tr class="t-uncommon"><th scope="row">Uncommon</th><td>2, 4, 6 or 8</td><td>1 in 4</td></tr>
-          <tr class="t-common"><th scope="row">Common</th><td>Anything else</td><td>2 in 5</td></tr>
-        </tbody>
-      </table>
-    </div>
     <div class="roll">
       <div class="card" id="card"><img src="https://static.wixstatic.com/media/ef73c5_a4bfae9aa819437d9636cfc23acd3d19~mv2.png/v1/fill/w_800,h_1200,q_88,enc_avif,quality_auto/bert.png" alt="Inkscription #1, a Legendary: an ASCII portrait of Bert in gold on black" width="800" height="1200" loading="lazy"></div>
-      <label for="lore">Try it with your own lore</label>
-      <textarea id="lore" maxlength="160" placeholder="LONG LIVE BERT"></textarea>
-      <button class="btn" id="roll" type="button">Roll a practice hash</button>
-      <p class="note">Practice only. Nothing is burned or minted.</p>
-      <p class="skip" id="roll-said" role="status"></p>
+      <div>
+        <h3>Try your luck</h3>
+        <label for="lore">Write some lore, then roll a pretend transaction to see which rarity it gets.</label>
+        <textarea id="lore" maxlength="160" placeholder="LONG LIVE BERT"></textarea>
+        <button class="btn" id="roll" type="button">Roll a practice hash</button>
+        <p class="note">Practice only. Nothing is burned or minted.</p>
+        <p class="skip" id="roll-said" role="status"></p>
+      </div>
     </div>
-  </div>
-  <div class="burn" hidden>
-    <img src="images/bert-burning.webp" alt="Bert on fire, still screaming" width="483" height="700" loading="lazy">
-    <p><strong data-burned></strong> burned so far, read live from the Ink blockchain</p>
+    <img class="inks-bert" src="images/bert-inkscriber.webp" alt="Bert in a purple hoodie, engraving the Ink logo into a rock with a fountain pen" width="1600" height="1712" loading="lazy">
+    <div class="odds">
+      <div class="burn" hidden>
+        <img src="images/bert-burning.webp" alt="Bert on fire, still screaming" width="707" height="1024" loading="lazy">
+        <p><strong data-burned></strong> burned so far, read live from the Ink blockchain</p>
+      </div>
+      <div class="panel">
+        <h3>The chain picks your rarity</h3>
+        <p>It comes from the last characters of your transaction hash, so you won't know what you've got until it lands.</p>
+        <table class="tiers">
+          <thead><tr><th scope="col">Rarity</th><th scope="col">Hash ends in</th><th scope="col">Odds</th></tr></thead>
+          <tbody>
+            <tr class="t-mythical"><th scope="row">Mythical</th><td>Three of a kind</td><td>1 in 256</td></tr>
+            <tr class="t-legendary"><th scope="row">Legendary</th><td>A pair</td><td>1 in 17</td></tr>
+            <tr class="t-epic"><th scope="row">Epic</th><td>0 or f</td><td>1 in 9</td></tr>
+            <tr class="t-rare"><th scope="row">Rare</th><td>7, b or e</td><td>1 in 6</td></tr>
+            <tr class="t-uncommon"><th scope="row">Uncommon</th><td>2, 4, 6 or 8</td><td>1 in 4</td></tr>
+            <tr class="t-common"><th scope="row">Common</th><td>Anything else</td><td>2 in 5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -146,17 +146,17 @@
       <a class="btn dark" href="https://dropper.bertonink.com/" target="_blank" rel="noopener">Open Bertdropper</a>
     </div>
     <div class="sprinkle">
-      <img src="images/bert-dropper.webp" alt="Bert sprinkling Ink tokens off his elbow like a chef with salt" width="947" height="1100" loading="lazy">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:3%;--y:22%;--s:10%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:1%;--y:33%;--s:8%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:17%;--y:41%;--s:7%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:-5%;--y:47%;--s:12%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:8%;--y:56%;--s:9%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:-13%;--y:64%;--s:8%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:1%;--y:73%;--s:12%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:-9%;--y:84%;--s:10%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:-22%;--y:79%;--s:7%">
-      <img class="coin" src="images/ink-coin.webp" alt="" width="128" height="128" style="--x:-24%;--y:92%;--s:11%">
+      <img src="images/bert-dropper.webp" alt="Bert sprinkling Ink tokens off his elbow like a chef with salt" width="1300" height="1511" loading="lazy">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:3%;--y:22%;--s:10%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:1%;--y:33%;--s:8%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:17%;--y:41%;--s:7%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:-5%;--y:47%;--s:12%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:8%;--y:56%;--s:9%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:-13%;--y:64%;--s:8%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:1%;--y:73%;--s:12%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:-9%;--y:84%;--s:10%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:-22%;--y:79%;--s:7%">
+      <img class="coin" src="images/ink-logo.svg" alt="" width="128" height="128" style="--x:-24%;--y:92%;--s:11%">
     </div>
   </div>
 </section>
@@ -208,7 +208,7 @@
   </div>
 </section>
 
-<section class="story on-yellow" id="story">
+<section class="story on-light" id="story">
   <div class="story-in">
     <div class="story-copy">
       <h2>Why Bert? Who is Bert?</h2>
@@ -218,8 +218,8 @@
       <a class="btn dark" href="https://t.me/BertOnInk" target="_blank" rel="noopener">Join the Telegram</a>
     </div>
     <div class="proof">
-      <img class="photo" src="https://static.wixstatic.com/media/ef73c5_4416e13af2cc497c8b9f861dc6d80e08~mv2.jpg/v1/fit/w_568,h_757,q_90,enc_avif,quality_auto/bert.jpg" alt="Telegram photo from Andrew Koller of Kraken: a hand holding a yellow rubber chicken, captioned: I present, Bert." width="568" height="757" loading="lazy">
-      <img class="msg" src="https://static.wixstatic.com/media/ef73c5_de509135ac634a0ca9c80545aa7eddc4~mv2.jpg/v1/fit/w_725,h_221,q_90,enc_avif,quality_auto/bert.jpg" alt="Telegram message from Andrew Koller of Kraken: when we announced ink I locked the entire team in a conference room in Budapest until sunrise. The night after we went to a hookah bar and bought a rubber chicken which we named BERT as some symbol of ink within the team." width="725" height="221" loading="lazy">
+      <img class="photo" src="images/i-present-bert.webp" alt="Telegram photo from Andrew Koller of Kraken: a hand holding a yellow rubber chicken, captioned: I present, Bert." width="568" height="753" loading="lazy">
+      <img class="msg" src="images/koller-message.webp" alt="Telegram message from Andrew Koller of Kraken: when we announced ink I locked the entire team in a conference room in Budapest until sunrise. The night after we went to a hookah bar and bought a rubber chicken which we named BERT as some symbol of ink within the team." width="835" height="255" loading="lazy">
     </div>
   </div>
 </section>
