@@ -17,19 +17,37 @@ Inkscriptions and Bertdropper live in their own repos and are only linked from h
 
 ## Before you cancel Wix
 
-Two images still load from your Wix account, so they would disappear with it.
-Save each one under the name shown, then change its `src` in `index.html` to that name.
+These images still load from your Wix account, so they would disappear with it.
+Save each one under the name shown, then change its `src` (and `data-full` on the memes) in `index.html` to that name.
 
 | File | Picture |
 | --- | --- |
+| `images/bert.webp` | Bert portrait with a transparent background (the site icon) |
+| `images/bert-bot.webp` | Flying Bert with both fists out, transparent background |
 | `images/inkscription-1.webp` | Inkscription #1 card |
-| `images/memes/plot-twist.webp` | Bert outside the diner with the "Plot twist" sign (also change its `data-full`) |
-
-## The meme wall
-
-- `images/memes/` holds the small pictures for the wall. `images/memes/full/` holds the full-size ones people save.
-- Each meme is one `<button>` line in `index.html`. Copy a line and change the two file names and the `alt` text to add one.
-- `class="wide"` makes a tile three by two, `class="big"` makes it two by two. `on-pink`, `on-green`, `on-orange`, `on-blue` or `on-ink` sets the color behind see-through art.
+| `images/i-present-bert.webp` | Telegram photo of the rubber chicken |
+| `images/koller-message.webp` | Telegram message about Budapest |
+| `images/memes/street-bert.webp` | Bert in a beanie, shades and a purple track jacket on a city street |
+| `images/memes/usual-berts.webp` | Five Berts in suits lined up against a police height chart |
+| `images/memes/mirror-bert.webp` | Bert gazing at himself in a heart-shaped mirror beside the Ink logo |
+| `images/memes/laws-of-the-universe.webp` | Bert in a purple hoodie: Don't stress dude, just learn the laws of the Universe |
+| `images/memes/if-these-coins-dont-bounce.webp` | Berta wonders if he's thinking about her while Bert worries about his coins |
+| `images/memes/behind-the-chair.webp` | Bert hiding behind his trading chair while Berta cries |
+| `images/memes/green-candles.webp` | A pile of muscular Berts celebrating in front of green candles |
+| `images/memes/keyboard-bert.webp` | Bert typing behind a monitor, surrounded by Ink logos |
+| `images/memes/big-brain.webp` | Bert with an enormous brain, smoking a pipe in a chair |
+| `images/memes/jet-bert.webp` | Bert blasting off fists first on a green jet |
+| `images/memes/prison-break.webp` | A muscular Bert in his underpants bending prison bars apart |
+| `images/memes/convertible.webp` | Bert standing up in a convertible, flipping off the world while Berta drives |
+| `images/memes/matrix-bert.webp` | Bert in shades and a black coat offering two stacks of cash, green code behind him |
+| `images/memes/gm.webp` | GM: Bert drinking from an Ink mug on a balcony at sunrise |
+| `images/memes/wake-up.webp` | Wake up: someone asleep in bed cuddling a Bert plush |
+| `images/memes/plot-twist.webp` | Bert outside a diner holding a sign: Plot twist, it all goes well and life keeps getting better |
+| `images/memes/down-but-not-out.webp` | Down but not out: Bert in boxing gloves held up by a crowd of green Berts |
+| `images/memes/bert-shert.webp` | A woman wearing the Bert Shert T-shirt |
+| `images/memes/jester.webp` | Bert in a red jester hood |
+| `images/memes/war-is-life.webp` | Bert in a combat helmet and camouflage |
+| `images/memes/one-big-arm.webp` | Bert in a white vest with one gigantic arm |
 
 ## Things you may want to edit
 

@@ -175,7 +175,7 @@
   const film = $(".film video"), play = $(".play");
   play.addEventListener("click", () => { film.paused ? film.play() : film.pause(); });
   film.addEventListener("play", () => { play.textContent = "Pause"; });
-  film.addEventListener("pause", () => { play.textContent = "Play the video"; });
+  film.addEventListener("pause", () => { play.textContent = "Play the music video"; });
 
   /* ---------- Meme viewer ---------- */
   const box = $(".box"), boxImg = $("img", box), save = $("[data-save]"), tiles = $$(".wall button");
