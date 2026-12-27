@@ -2,6 +2,8 @@
 
 The front page of www.bertonink.com. Plain HTML, CSS and JavaScript: nothing to install or build.
 Inkscriptions and Bertdropper live in their own repos and are only linked from here.
+Yeet the Chicken runs on Cloudflare's free plan, because its leaderboard needs a server. It is linked from here at play.bertonink.com.
+Its pictures here are `images/yeet-wide.webp` (computers) and `images/yeet-tall.webp` (phones and tablets).
 
 ## Hosting (GitHub Pages)
 
