@@ -543,6 +543,28 @@
     if (now < 0 || jump === true || calm.matches) { now = want; place(); }
     else if (!floating) floating = requestAnimationFrame(drift);
   };
+  /* ---------- Back to the top ----------
+     Turns up once you are past the video, so it never sits on the player's buttons. Bert gets yeeted up there with you. */
+  const toTop = $(".to-top"), past = $(".story");
+  const offerTop = () => toTop.classList.toggle("on", past.getBoundingClientRect().top < innerHeight * 0.2);
+  addEventListener("scroll", offerTop, { passive: true }); addEventListener("resize", offerTop); offerTop();
+  toTop.addEventListener("click", () => {
+    if (!calm.matches) {
+      const b = toTop.getBoundingClientRect(), up = heroImg.cloneNode(), w = b.width * 0.9, h = w * 948 / 372;
+      up.className = "yeeted"; up.removeAttribute("style"); up.alt = "";
+      up.style.cssText = `width:${w}px;height:${h}px;left:${b.left + b.width / 2 - w / 2}px;top:${b.top - h * 0.3}px`;
+      document.body.append(up);
+      const far = b.top + h;
+      up.animate([
+        { transform: "translate(0, 0) rotate(0) scale(1.15, .6)", easing: "cubic-bezier(.2, .8, .4, 1)" },
+        { transform: `translate(${-w * 0.6}px, ${-far * 0.45}px) rotate(-200deg) scale(1)`, offset: 0.4, easing: "cubic-bezier(.5, 0, .9, .6)" },
+        { transform: `translate(${-w * 1.5}px, ${-far - h}px) rotate(-560deg) scale(1)` }
+      ], { duration: 950 }).onfinish = () => up.remove();
+    }
+    scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
+    $(".top a").focus({ preventScroll: true });
+  });
+
   /* ---------- Splash ---------- */
   const splash = () => { const b = bather.getBoundingClientRect(), p = page.getBoundingClientRect(); splashAt(b.left - p.left + b.width / 2, topOf(pool) + 14, b.width, 11, true); };
   const splashAt = (cx, cy, w, many, rings) => {
