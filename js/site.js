@@ -24,8 +24,8 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
 
   /* ---------- Squeeze Bert ----------
-     Every Bert on the page has his own spring. The big one at the top also drives
-     the depth of the rainbow behind the lettering. */
+     Every Bert on the page has his own spring. Squeezing the big one at
+     the top also squashes the lettering and makes his scream bigger. */
   let audio;
   /* The squeak is synthesised, so there is no sound file to host. */
   const squeak = hold => {
@@ -108,11 +108,12 @@
     btn.addEventListener("click", e => { if (e.detail === 0 && !held) { press(); setTimeout(release, 160); } }); // screen readers
   };
   const squash = (img, x) => { img.style.transform = `scale(${1 + x * 0.15}, ${1 - x * 0.2})`; };
-  const letters = $$(".hero .ltr"), heroImg = $(".hero .bert img");
+  const letters = $$(".hero .ltr"), heroImg = $(".hero .bert img"), rays = $(".scream i");
   squeezable($(".hero .bert"), x => {
     squash(heroImg, x);
     /* the letters are made of the same rubber, so they give a little too */
     for (const l of letters) l.style.transform = `scale(${1 + x * 0.06}, ${1 - x * 0.17})`;
+    rays.style.transform = `translateY(${(x * 0.16 * heroImg.offsetHeight).toFixed(1)}px) scale(${1 + Math.abs(x) * 0.14})`;       // the scream follows his mouth down and gets bigger
   });
   const bather = $(".bather"), bathImg = $("img", bather), rafter = $(".rafter"), raftImg = $("img", rafter);
   /* The one in the pool also gets pushed under, and splashes when you let go */
@@ -254,7 +255,7 @@
      piece that is still running is redrawn, so it stays quick on a phone. */
   const page = $(".page"), svg = $("svg.ink"), back = $(".sea.back"), front = $(".sea.front"), spout = $(".spout"), bends = $$(".bend"), pool = $(".pool"), shore = $(".shore");
   const INK = "#8020fe", LINE = "#0a0710", SHINE = "#c9a2ff", RIM = "#ffffff";
-  const bottleArt = $("template#bottle").content.firstElementChild.innerHTML, heroBert = $(".hero .bert");
+  const bottleArt = $("template#bottle").content.firstElementChild.innerHTML, heroBert = $(".hero .bert"), hero = $(".hero");
   let pts = [], dist = [], total = 0, stops = [], hw = 0, drops = [];
   let cuts = [], lead = [], glints = [], piece = null, reached = 0, tipped = false, tilt = 0, cork = 0, startAt = 0, stand = null, spoutOn = false;
 
@@ -266,7 +267,7 @@
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, Math.atan2(b[1] - a[1], b[0] - a[0])];
   };
   const flow = () => {
-    dipped();
+    dipped(); marquee();
     const was = total ? reached / total : 0;
     const W = page.clientWidth, H = page.offsetHeight, css = getComputedStyle(page), px = n => { const p = document.createElement("i"); p.style.cssText = `position:absolute;width:var(${n})`; page.append(p); const w = p.getBoundingClientRect().width; p.remove(); return w; };
     hw = px("--hw");
@@ -277,6 +278,7 @@
     const line = (x1, y1, x2, y2) => { const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1) / 7)); for (let i = 0; i < n; i++) seg.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]); };
     const arc = (cx, cy, a, b) => { for (let i = 0; i < 40; i++) { const t = a + (b - a) * i / 40; seg.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]); } };
     const hb = heroBert.getBoundingClientRect(), small = W < 700, kb = small ? Math.max(k, 0.5) : Math.min(k, hb.width / 258), floor = cross[0] + (small ? 114 * kb : 50 * k), from = page.getBoundingClientRect(), beside = hb.bottom - from.top > cross[0] - 40;
+    hero.style.setProperty("--mx", hb.left - from.left + hb.width * 0.27 + "px"); hero.style.setProperty("--my", hb.top - from.top + hb.height * 0.17 + "px");      // where he is screaming from
     const bx = beside ? hb.left - from.left + hb.width * 0.218 - 122 * kb : W * 0.8;      // right by his foot, if he is standing there
     const mouth = bx - 322 * kb, lip = floor - 114 * kb, bendIn = Math.max(1, Math.min(420 * k, (mouth - left - R) * 0.96));
     /* out of the neck, down on to the floor, then away */
@@ -426,6 +428,25 @@
     svg.setAttribute("width", w); svg.setAttribute("height", h);
     svg.innerHTML = `<g stroke-linejoin="round"><g fill="${RIM}" stroke="${RIM}" stroke-width="19">${both}</g><g fill="${LINE}" stroke="${LINE}" stroke-width="10">${both}</g><g fill="${INK}">${both}</g></g><g fill="none" stroke="${SHINE}" stroke-width="${t * 0.2}" stroke-linecap="round"><path d="${arc(Math.PI * 1.04, Math.PI * 1.46, `L${x0 + r + w * 0.16} ${y0 + t * 0.42}`)}"/><path d="M${x0 + r + w * 0.2} ${y0 + t * 0.42}h${t * 0.5}"/><path d="M${x1 - t * 0.42} ${y1 - r - h * 0.2}v${h * 0.11}"/></g>`;
   });
+
+  /* ---------- Theatre lights round the video ----------
+     A frame with as many bulbs as fit, evenly spaced. They chase while the video waits, and go steady and dim once it plays. */
+  const lights = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  lights.setAttribute("class", "marquee"); lights.setAttribute("aria-hidden", "true"); $(".screen").append(lights);
+  const marquee = () => {
+    const box = $(".screen"), w = box.clientWidth, h = film.clientHeight, t = Math.min(38, Math.max(17, innerWidth * 0.0225));
+    const rounded = (at, r) => { const g = at - t * 0.1; return `M${-g + r} ${-g}H${w + g - r}a${r} ${r} 0 0 1 ${r} ${r}V${h + g - r}a${r} ${r} 0 0 1 ${-r} ${r}H${-g + r}a${r} ${r} 0 0 1 ${-r} ${-r}V${-g + r}a${r} ${r} 0 0 1 ${r} ${-r}z`; };
+    const lap = t * 0.12, outer = rounded(t, t * 0.95), hole = rounded(-lap, t * 0.42), ring = `${outer}${hole}`;      // it sits a hair over the edge of the picture
+    lights.setAttribute("width", w); lights.setAttribute("height", h);
+    lights.innerHTML = `<path d="${outer}" fill="none" stroke="${RIM}" stroke-width="${t * 0.62}"/><path d="${ring}" fill="${LINE}" fill-rule="evenodd" stroke="${LINE}" stroke-width="${t * 0.3}"/><path d="${ring}" fill="#5a12c4" fill-rule="evenodd"/><path d="${rounded(t * 0.86, t * 0.84)}${rounded(t * 0.66, t * 0.68)}" fill="${INK}" fill-rule="evenodd"/><path d="${rounded(t * 0.18, t * 0.46)}${rounded(0, t * 0.4)}" fill="${INK}" fill-rule="evenodd"/><path class="track" d="${rounded(t * 0.42, t * 0.62)}" fill="none"/>`;
+    const track = $(".track", lights), long = track.getTotalLength(), n = 2 * Math.round(long / (t * 1.62) / 2), r = t * 0.235;
+    let bulbs = "";
+    for (let i = 0; i < n; i++) {
+      const { x, y } = track.getPointAtLength((i + 0.5) * long / n), at = `cx="${x.toFixed(1)}" cy="${y.toFixed(1)}"`;
+      bulbs += `<g class="bulb${i % 2 ? " odd" : ""}"><circle ${at} r="${(r * 1.34).toFixed(1)}" fill="${LINE}"/><circle ${at} r="${r.toFixed(1)}" fill="#b98aff"/><g class="on"><circle ${at} r="${(r * 2.1).toFixed(1)}" fill="#fff2b8" opacity=".34"/><circle ${at} r="${r.toFixed(1)}" fill="#fff0a8"/><circle cx="${(x - r * 0.3).toFixed(1)}" cy="${(y - r * 0.32).toFixed(1)}" r="${(r * 0.36).toFixed(1)}" fill="#fff"/></g></g>`;
+    }
+    lights.insertAdjacentHTML("beforeend", bulbs);
+  };
 
   /* ---------- Knock it over and let it run ---------- */
   let shown = -1, pouring = 0, lastPour = 0;

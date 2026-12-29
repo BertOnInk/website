@@ -80,7 +80,12 @@ h3 { font: italic 900 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--display); letter-sp
 .film h2, .tools h2 { color: var(--ink); }
 
 /* Top */
-.hero { position: relative; padding-top: var(--bar); background: var(--glow); }
+.hero { --mx: calc(100% - var(--inset) - 9.4rem); --my: 16rem; --far: 1; position: relative; padding-top: var(--bar); background: var(--ink); }
+/* Bert's scream: rays burst from his mouth, wherever that is (site.js sets --mx and --my), and fade out before the words */
+.scream { position: absolute; inset: 0; overflow: hidden; }
+.scream i, .scream i::after { --y: calc(var(--my) + 9rem); position: absolute; inset: 0; transform-origin: var(--mx) var(--y); }
+.scream i { inset: -9rem 0 0; background: repeating-conic-gradient(from 3deg at var(--mx) var(--y), #9444ff 0 6deg, transparent 6deg 12deg), radial-gradient(circle at var(--mx) var(--y), #cfaaff 0, #ab74ff calc(6.5rem * var(--far)), rgb(150 78 255 / .55) calc(16rem * var(--far)), transparent calc(34rem * var(--far))); -webkit-mask: radial-gradient(circle at var(--mx) var(--y), #000 calc(20rem * var(--far)), transparent calc(56rem * var(--far))); mask: radial-gradient(circle at var(--mx) var(--y), #000 calc(20rem * var(--far)), transparent calc(56rem * var(--far))); }
+.scream i::after { content: ""; background: repeating-conic-gradient(from 3deg at var(--mx) var(--y), #bd8bff 0 6deg, transparent 6deg 12deg); -webkit-mask: radial-gradient(circle at var(--mx) var(--y), #000 calc(5rem * var(--far)), transparent calc(22rem * var(--far))); mask: radial-gradient(circle at var(--mx) var(--y), #000 calc(5rem * var(--far)), transparent calc(22rem * var(--far))); }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 clamp(1rem, 3vw, 4rem); padding: 0 var(--inset); max-width: 118rem; margin: 0 auto; }
 .hero-copy { padding: 0 0 calc(var(--hw) * 1.24 + 2rem); }
 .floor { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; }
@@ -118,15 +123,21 @@ h3 { font: italic 900 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--display); letter-sp
 .hero .bert { align-self: end; justify-self: end; margin-right: clamp(0rem, 1.5vw, 3rem); width: min(100%, var(--size) * .18 + var(--hw) * .68 + 2.6rem);   /* as tall as the words beside him, so he always fits */ margin-top: 1rem; margin-bottom: calc(var(--hw) * -.57); }
 .hero .bert img { transform-origin: 50% 97%; }
 .bert .hint { position: absolute; z-index: 1; right: 78%; top: 37%; width: max-content; font: 600 clamp(1.05rem, 1.5vw, 1.35rem)/1 var(--body); color: #fff; rotate: -8deg; }
+.hint, .tally { text-shadow: 0 0 .5em var(--ink), 0 0 .3em var(--ink); }
 .tally { text-wrap: balance; position: absolute; z-index: 1; right: 78%; top: calc(37% + 1.9rem); width: max-content; max-width: 13rem; text-align: right; font: 500 1rem/1.25 var(--body); color: #fff; rotate: -8deg; }
 .tally.bump { animation: bump .5s cubic-bezier(.3, 2.2, .5, 1); }
 @keyframes bump { 0% { scale: 1; } 35% { scale: 1.22; } 100% { scale: 1; } }
 
 /* Film: a stage */
 .film { background: repeating-conic-gradient(from 4deg at 58% 62%, #e3d6ff 0 7.5deg, #f4efff 7.5deg 15deg); }
-.film h2 { margin-bottom: 1.8rem; }
+.film h2 { margin-bottom: clamp(2.3rem, 4.6vw, 4.4rem); }
 .film video { width: 100%; aspect-ratio: 16 / 9; background: var(--plum); }
 .screen { position: relative; }
+.marquee { position: absolute; left: 0; top: 0; max-width: none; overflow: visible; pointer-events: none; }
+.bulb .on { opacity: .5; transition: opacity .6s; }                                  /* house lights down while it plays */
+.waiting .bulb .on { animation: chase 1.5s steps(1) infinite; }
+.waiting .bulb.odd .on { animation-delay: -.75s; }
+@keyframes chase { 0%, 100% { opacity: 1; } 50% { opacity: .08; } }
 .play { position: absolute; left: 50%; top: 74%; translate: -50% -50%; isolation: isolate; width: clamp(4.6rem, 11vw, 9.5rem); aspect-ratio: 1.45; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
 .play[hidden] { display: none; }
 .play::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; transform: skewX(var(--lean)); transition: background-color .12s; }
@@ -228,18 +239,31 @@ h3 { font: italic 900 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--display); letter-sp
 .tool .facts { margin-bottom: 1.6rem; }
 
 /* Memes */
-.memes { color: #fff; background: linear-gradient(-45deg, #8020fe 57.9%, #fff 100%); background: linear-gradient(135deg, #5a12c4 0%, #8020fe 45%, #b57bff 100%); }
+/* A brick wall with the memes stuck on it like posters */
+.memes { color: #fff; background: radial-gradient(70% 46% at 38% 34%, rgb(176 112 255 / .5), transparent 100%), linear-gradient(rgb(70 12 160 / .55), transparent 16rem calc(100% - 20rem), rgb(70 12 160 / .5)), #5212b6 url("../images/brick.svg") 50% 0 / 45rem; }
 .memes .in { container-type: inline-size; }
-.memes-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; padding-bottom: 1.8rem; }
-.wall { --cols: 6; display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: calc((100cqw - (var(--cols) - 1) * 4px) / var(--cols)); grid-auto-flow: dense; gap: 4px; }
-.wall button { display: block; padding: 0; border: 0; background: var(--ink); cursor: zoom-in; overflow: hidden; }
+.memes-head { padding-bottom: 2.4rem; }
+.memes-head h2 { font-size: clamp(2.35rem, 7vw, 6.4rem); rotate: -2deg; transform-origin: 0 100%; text-shadow: 0 .05em 0 rgb(60 8 140 / .55); }
+.memes-head p { margin-top: 1.1rem; font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+.wall { --cols: 6; --gap: clamp(12px, 1.5cqw, 20px); display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols)); grid-auto-flow: dense; gap: var(--gap); }
+.wall button { --turn: -1.3deg; position: relative; display: block; padding: 0; border: clamp(4px, .7cqw, 8px) solid #fff; border-radius: 5px; background: var(--ink); cursor: zoom-in; rotate: var(--turn); box-shadow: 0 0 0 3px var(--black), 5px 9px 0 3px rgb(52 6 128 / .5); transition: rotate .22s cubic-bezier(.3, 1.8, .5, 1), scale .22s cubic-bezier(.3, 1.8, .5, 1); }
+.wall button:nth-child(3n+2) { --turn: 1.1deg; }
+.wall button:nth-child(5n+3) { --turn: 2.2deg; }
+.wall button:nth-child(7n+5) { --turn: -2.4deg; }
+.wall button:nth-child(4n) { --turn: .7deg; }
 .wall .big { grid-area: span 2 / span 2; }
 .wall .wide { grid-area: span 2 / span 3; }
+/* tape on the larger ones */
+.wall .big::before, .wall .wide::before { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(-1 * clamp(13px, 1.7cqw, 21px)); width: clamp(54px, 10cqw, 118px); height: clamp(18px, 2.6cqw, 32px); translate: -50% 0; rotate: -3deg; background: rgb(226 208 255 / .86); clip-path: polygon(0 0, 3% 18%, 0 34%, 3% 52%, 0 70%, 3% 86%, 0 100%, 100% 100%, 97% 84%, 100% 66%, 97% 50%, 100% 32%, 97% 16%, 100% 0); }
+.wall .wide::before { left: 22%; rotate: -9deg; }
+.wall .wide::after { content: ""; position: absolute; z-index: 1; right: 16%; top: calc(-1 * clamp(13px, 1.7cqw, 21px)); width: clamp(54px, 10cqw, 118px); height: clamp(18px, 2.6cqw, 32px); rotate: 7deg; background: rgb(226 208 255 / .86); clip-path: polygon(0 0, 3% 18%, 0 34%, 3% 52%, 0 70%, 3% 86%, 0 100%, 100% 100%, 97% 84%, 100% 66%, 97% 50%, 100% 32%, 97% 16%, 100% 0); }
 .wall.short button:nth-child(n+13) { display: none; }
 .wall img { width: 100%; height: 100%; object-fit: cover; }
-.wall button:hover img { filter: brightness(1.08) saturate(1.1); }
-.wall button:focus-visible { outline: 5px solid var(--comb); outline-offset: -5px; }
-.more { display: flex; justify-content: center; padding-top: 2rem; }
+.wall button:hover, .wall button:focus-visible { z-index: 3; rotate: 0deg; scale: 1.035; }
+.wall button:focus-visible { outline: 5px solid var(--comb); outline-offset: 3px; }
+.more { display: flex; justify-content: center; padding-top: 3rem; }
+.tag { position: absolute; left: .4rem; bottom: -1.2rem; margin: 0; font: italic 900 clamp(1.5rem, 2.6vw, 2.5rem)/1 var(--drippy); color: rgb(222 200 255 / .8); rotate: -7deg; pointer-events: none; }
+.more[hidden] + .tag { position: static; width: max-content; margin: 2.8rem 0 0 .6rem; }   /* all the memes are up: write it underneath */
 .more[hidden] { display: none; }
 .more .btn { color: var(--plum); }
 .more .btn::before { background: #fff; }
@@ -322,13 +346,14 @@ dialog.box::backdrop { background: rgb(58 12 130 / .95); }
   .top nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--ink); border-bottom: 2px solid var(--plum); padding: .5rem var(--gutter) 1.2rem; }
   .top nav.open { display: flex; }
   .top nav a { font-size: 1.3rem; padding: .7rem 0; }
-  .hero { background: linear-gradient(45deg, #8020fe 74%, #fff 112%); }
+  .hero { --far: .72; }
 }
 @media (min-width: 701px) and (max-width: 1200px) {   /* tablets: leave room for "Squeeze me" */
   :root { --word: min(100% - 3.9rem, var(--size)); }
 }
 @media (min-width: 701px) and (max-width: 800px) { .soap dl { grid-template-columns: auto auto; } }
 @media (min-width: 701px) and (max-width: 900px) { .shore { padding-bottom: 20rem; } .shore-in { width: auto; } }
+@media (max-width: 1000px) { .tag { position: static; width: max-content; margin: 2.4rem 0 0 .6rem; } }
 @media (max-width: 700px) {
   :root { --hw: clamp(17px, 5vw, 34px); }
   .hero-in { grid-template: "word word" auto "title bert" 1fr "ca ca" auto "links links" auto / minmax(0, 1fr) 40vw; column-gap: .5rem; padding-bottom: calc(var(--hw) * 1.45 + 5rem); }
@@ -358,9 +383,11 @@ dialog.box::backdrop { background: rgb(58 12 130 / .95); }
   .panel { padding: 1.2rem 1rem; }
   .tiers th, .tiers td { padding-right: .5rem; }
   /* pictures get the full width on a phone; the ink runs behind them */
-  .film .screen { margin-left: calc(-1 * var(--bank)); margin-right: calc(-1 * var(--gutter)); }
+  .film .screen { --side: 25px; margin-left: calc(var(--side) - var(--bank)); margin-right: calc(var(--side) - var(--gutter)); }
   .memes .in { container-type: normal; }
-  .memes .wall { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--bank)); --cols: 3; grid-auto-rows: calc((100vw - 8px) / 3); }
+  .memes .wall { --gap: 13px; --side: 12px; margin-left: calc(var(--side) - var(--gutter)); margin-right: calc(var(--side) - var(--bank)); --cols: 3; grid-auto-rows: calc((100vw - 2 * var(--side) - 2 * var(--gap)) / 3); }
+  .wall button { border-width: 5px; }
+  .wall .big::before, .wall .wide::before, .wall .wide::after { width: 62px; height: 20px; top: -14px; }
   .bather { right: 6%; }
   .shore { --bw: 8.8rem; padding-bottom: 17rem; }
   .shore-in { width: auto; }
@@ -369,5 +396,5 @@ dialog.box::backdrop { background: rgb(58 12 130 / .95); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .drop, .bub { display: none; }
-  .bather, .sign, .sea svg { animation: none; }
+  .bather, .sign, .sea svg, .waiting .bulb .on { animation: none; opacity: 1; }
 }

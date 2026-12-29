@@ -24,6 +24,7 @@ Nothing on this site loads from Wix any more. Wait until www.bertonink.com is sh
 
 - Bert knocks over a bottle and the ink runs down the whole page. `js/site.js` draws it from the real position of each section, so it always fits, whatever you add or remove.
 - The big BERT lettering is one drawing at the top of `index.html`, one group per letter. The letters squash when Bert is squeezed. The small one at the bottom reuses the same drawing.
+- The rays at the top burst from Bert's mouth on any screen size, and the light bulbs round the video are drawn to fit it. Both are in `js/site.js`.
 - Prices come live from DexScreener. If they can't be fetched, the bar of soap hides itself.
 - The squeeze counter uses the free public counter at abacus.jasoncameron.dev (key `bertonink.com/squeezes`). If it can't be reached, the page counts only the visitor's own squeezes.
 - The "Top score" sign asks play.bertonink.com for the best distance. It stays hidden until the game allows www.bertonink.com to read its leaderboard.
@@ -36,6 +37,7 @@ Nothing on this site loads from Wix any more. Wait until www.bertonink.com is sh
 - `class="wide"` makes a tile three by two, and `class="big"` makes it two by two.
 - The first 12 show straight away and the rest appear with "Show all". Those 12 are arranged to fill the grid with no gaps, so if you swap one, keep the same shape.
 - See-through art gets the same purple behind it everywhere.
+- The bricks are `images/brick.svg`. The posters' tilt and tape are in `css/style.css`, under "A brick wall".
 
 ## Things you may want to edit
 
