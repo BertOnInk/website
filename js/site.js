@@ -112,7 +112,7 @@
   squeezable($(".hero .bert"), x => {
     squash(heroImg, x);
     /* the letters are made of the same rubber, so they give a little too */
-    letters.forEach((l, i) => { const by = x * [1, 0.7, 1.15, 0.85][i]; l.style.transform = `scale(${1 + by * 0.06}, ${1 - by * 0.17})`; });
+    for (const l of letters) l.style.transform = `scale(${1 + x * 0.06}, ${1 - x * 0.17})`;
   });
   const bather = $(".bather"), bathImg = $("img", bather), rafter = $(".rafter"), raftImg = $("img", rafter);
   /* The one in the pool also gets pushed under, and splashes when you let go */
