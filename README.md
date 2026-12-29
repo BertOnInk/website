@@ -20,6 +20,15 @@ Its pictures here are `images/yeet-wide.webp` (computers) and `images/yeet-tall.
 
 Nothing on this site loads from Wix any more. Wait until www.bertonink.com is showing this version, then cancel.
 
+## How the page works
+
+- Bert knocks over a bottle and the ink runs down the whole page. `js/site.js` draws it from the real position of each section, so it always fits, whatever you add or remove.
+- The big BERT lettering is one drawing at the top of `index.html`, one group per letter. The letters squash when Bert is squeezed. The small one at the bottom reuses the same drawing.
+- Prices come live from DexScreener. If they can't be fetched, the bar of soap hides itself.
+- The squeeze counter uses the free public counter at abacus.jasoncameron.dev (key `bertonink.com/squeezes`). If it can't be reached, the page counts only the visitor's own squeezes.
+- The "Top score" sign asks play.bertonink.com for the best distance. It stays hidden until the game allows www.bertonink.com to read its leaderboard.
+- `images/share.jpg` is the picture shown when the site is linked on X or Telegram. If you replace it, also change the number after `share.jpg?v=` in `index.html`.
+
 ## The meme wall
 
 - `images/memes/` holds the small pictures for the wall. `images/memes/full/` holds the full-size ones people save.
@@ -36,4 +45,4 @@ Nothing on this site loads from Wix any more. Wait until www.bertonink.com is sh
 - The token and pair addresses are at the top of `js/site.js`.
 - To swap the video, replace `video/showstopper.mp4` and `video/showstopper-poster.webp`. Keep the video under 25 MB if you upload through the GitHub website.
 
-Fonts: Jost and Fredoka, both under the SIL Open Font License (see `fonts/`).
+Fonts: Jost and Fredoka, both under the SIL Open Font License (see `fonts/`). Bert Ink, the dripping one used for titles, is Jost with softened corners and drips added, under the same license.
