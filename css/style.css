@@ -88,7 +88,7 @@ h3 { font: italic 900 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--display); letter-sp
 .scream i::after { content: ""; background: repeating-conic-gradient(from 3deg at var(--mx) var(--y), #bd8bff 0 6deg, transparent 6deg 12deg); -webkit-mask: radial-gradient(circle at var(--mx) var(--y), #000 calc(5rem * var(--far)), transparent calc(22rem * var(--far))); mask: radial-gradient(circle at var(--mx) var(--y), #000 calc(5rem * var(--far)), transparent calc(22rem * var(--far))); }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 clamp(1rem, 3vw, 4rem); padding: 0 var(--inset); max-width: 118rem; margin: 0 auto; }
 .hero-copy { padding: 0 0 calc(var(--hw) * 1.24 + 2rem); }
-.floor { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; }
+.floor { position: absolute; left: 0; bottom: var(--lift, 0px); width: 1px; height: 1px; }
 .wordmark { width: calc(var(--word) * .95); height: auto; overflow: visible; fill-rule: evenodd; }
 .ltr { transform-box: fill-box; transform-origin: 50% 100%; }
 .hero h1 { font-size: clamp(2.4rem, min(5.6vw, var(--size) / 9.2), 6rem); margin-top: .9rem; }
@@ -129,7 +129,7 @@ h3 { font: italic 900 clamp(1.5rem, 2.5vw, 2.1rem)/1.1 var(--display); letter-sp
 @keyframes bump { 0% { scale: 1; } 35% { scale: 1.22; } 100% { scale: 1; } }
 
 /* Film: a stage */
-.film { background: repeating-conic-gradient(from 4deg at 58% 62%, #e3d6ff 0 7.5deg, #f4efff 7.5deg 15deg); }
+.film::before { content: ""; position: absolute; inset: calc(-1 * var(--lift, 0px)) 0 0; background: repeating-conic-gradient(from 4deg at 58% calc(62% + .38 * var(--lift, 0px)), #e3d6ff 0 7.5deg, #f4efff 7.5deg 15deg); }      /* the floor: on a phone it comes up behind the address */
 .film h2 { margin-bottom: clamp(2.3rem, 4.6vw, 4.4rem); }
 .film video { width: 100%; aspect-ratio: 16 / 9; background: var(--plum); }
 .screen { position: relative; }
@@ -350,18 +350,23 @@ dialog.box::backdrop { background: rgb(58 12 130 / .95); }
 }
 @media (min-width: 701px) and (max-width: 1200px) {   /* tablets: leave room for "Squeeze me" */
   :root { --word: min(100% - 3.9rem, var(--size)); }
+  .tally { max-width: 7.2rem; }
 }
 @media (min-width: 701px) and (max-width: 800px) { .soap dl { grid-template-columns: auto auto; } }
 @media (min-width: 701px) and (max-width: 900px) { .shore { padding-bottom: 20rem; } .shore-in { width: auto; } }
 @media (max-width: 1000px) { .tag { position: static; width: max-content; margin: 2.4rem 0 0 .6rem; } }
 @media (max-width: 700px) {
   :root { --hw: clamp(17px, 5vw, 34px); }
-  .hero-in { grid-template: "word word" auto "title bert" 1fr "ca ca" auto "links links" auto / minmax(0, 1fr) 40vw; column-gap: .5rem; padding-bottom: calc(var(--hw) * 1.45 + 5rem); }
+  .hero-in { grid-template: "word word" auto "title bert" 1fr "ca ca" auto "links links" auto / minmax(0, 1fr) 40vw; column-gap: .5rem; padding-bottom: 0; }
   .hero-copy { display: contents; }
   .hero .wordmark { grid-area: word; width: 100%; margin-top: .4rem; }
-  .hero h1 { grid-area: title; font-size: clamp(2.6rem, 13.2vw, 5rem); line-height: 1; margin-top: 1.4rem; }
-  .hero .ca { grid-area: ca; width: auto; }
-  .hero .actions { grid-area: links; }
+  .hero h1 { grid-area: title; font-size: clamp(2.3rem, 12.7vw, 5rem); line-height: 1; margin-top: 1.4rem; }
+  /* these lie on the floor, beside the ink */
+  .hero .ca { grid-area: ca; width: auto; margin: 2.5rem 0 0 calc(var(--bank) - var(--gutter)); }
+  .hero .ca .btn { color: #fff; }
+  .hero .ca .btn::before { background: var(--ink); }
+  .hero .actions { grid-area: links; width: auto; margin: 1.1rem 0 0 calc(var(--bank) - var(--gutter)); color: var(--plum); font-weight: 500; }
+  .film.bend { padding-top: 2.2rem; }
   .stats { margin: 2.6rem 5px 3.4rem; }
   .stats .src { margin-top: 2rem; }
   .soap { border-width: 5px; border-radius: 2.2rem; padding: 1.5rem 1.6rem 2.4rem; }
@@ -372,10 +377,10 @@ dialog.box::backdrop { background: rgb(58 12 130 / .95); }
   .suds.sa { width: 10rem; right: -.5rem; top: -3.2rem; }
   .suds.sb { width: 8.6rem; right: 7%; bottom: -2.4rem; }
   .hero .bert { grid-area: bert; width: 100%; min-width: 0; margin: .8rem 0 0; }
-  .tally { right: 88%; top: 60%; max-width: 8rem; font-size: 1rem; }
   .best { padding: .5rem .75rem .55rem; border-width: 5px; font-size: 1rem; }
   .best b { font-size: 1.35rem; margin: 0 .15em; }
-  .bert .hint { right: auto; left: -8%; top: 36%; width: min-content; text-align: center; font-size: 1.05rem; }
+  .bert .hint { right: 86%; top: 35%; font-size: 1.1rem; }
+  .tally { right: 87%; top: calc(35% + 1.5rem); max-width: none; font-size: 1rem; }
   .ca .btn { flex: 1 0 auto; }
   .fold summary { display: inline-block; }
   .roll { grid-template-columns: minmax(0, 1fr); }

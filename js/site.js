@@ -276,20 +276,29 @@
     /* the middle of the ink */
     const seg = [];
     const line = (x1, y1, x2, y2) => { const n = Math.max(2, Math.round(Math.hypot(x2 - x1, y2 - y1) / 7)); for (let i = 0; i < n; i++) seg.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]); };
-    const arc = (cx, cy, a, b) => { for (let i = 0; i < 40; i++) { const t = a + (b - a) * i / 40; seg.push([cx + R * Math.cos(t), cy + R * Math.sin(t)]); } };
-    const hb = heroBert.getBoundingClientRect(), small = W < 700, kb = small ? Math.max(k, 0.5) : Math.min(k, hb.width / 258), floor = cross[0] + (small ? 114 * kb : 50 * k), from = page.getBoundingClientRect(), beside = hb.bottom - from.top > cross[0] - 40;
-    hero.style.setProperty("--mx", hb.left - from.left + hb.width * 0.27 + "px"); hero.style.setProperty("--my", hb.top - from.top + hb.height * 0.17 + "px");      // where he is screaming from
-    const bx = beside ? hb.left - from.left + hb.width * 0.218 - 122 * kb : W * 0.8;      // right by his foot, if he is standing there
-    const mouth = bx - 322 * kb, lip = floor - 114 * kb, bendIn = Math.max(1, Math.min(420 * k, (mouth - left - R) * 0.96));
-    /* out of the neck, down on to the floor, then away */
-    for (let i = 0, n = 40; i < n; i++) { const t = i / n; seg.push([mouth - bendIn * t, lip + (cross[0] - lip) * t * t * (3 - 2 * t)]); }
-    line(mouth - bendIn, cross[0], left + R, cross[0]);
-    arc(left + R, cross[0] + R, -Math.PI / 2, -Math.PI);
+    const arc = (cx, cy, a, b, r = R) => { for (let i = 0; i < 40; i++) { const t = a + (b - a) * i / 40; seg.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } };
+    /* Bert and the bottle stand side by side on the floor. On a phone the floor comes up to meet
+       them, and the address and links lie on it (--lift is how far up it comes). */
+    const hb = heroBert.getBoundingClientRect(), from = page.getBoundingClientRect(), small = W <= 700, bertX = hb.left - from.left, feet = hb.bottom - from.top;
+    const kb = small ? hb.width / 300 : Math.min(k, hb.width / 258), floor = small ? feet - 2 : cross[0] + 50 * k, slide = small ? 106 * kb : 0;      // there is less room on a phone, so the bottle slides back as it falls
+    page.style.setProperty("--lift", (small ? cross[0] - feet + hb.height * 0.088 : 0) + "px");
+    hero.style.setProperty("--mx", bertX + hb.width * 0.27 + "px"); hero.style.setProperty("--my", hb.top - from.top + hb.height * 0.17 + "px");      // where he is screaming from
+    const bx = bertX + hb.width * 0.218 - 122 * kb;      // right by his foot
+    const mouth = bx - 322 * kb + slide, lip = floor - 114 * kb;
+    let turn = R;
+    if (small) {      // out of the neck and straight down the side
+      cross[0] = lip; turn = Math.max(8, mouth - left);
+    } else {          // out of the neck, down on to the floor, then away
+      const bendIn = Math.max(1, Math.min(420 * k, (mouth - left - R) * 0.96));
+      for (let i = 0, n = 40; i < n; i++) { const t = i / n; seg.push([mouth - bendIn * t, lip + (cross[0] - lip) * t * t * (3 - 2 * t)]); }
+      line(mouth - bendIn, cross[0], left + R, cross[0]);
+    }
+    arc(left + turn, cross[0] + turn, -Math.PI / 2, -Math.PI, turn);
     let x = left;
     const marks = [seg.length];                    // where each crossing starts and ends, for the floating Bert
     for (let i = 1; i < cross.length; i++) {
       const y = cross[i], to = x === left ? right : left;
-      line(x, cross[i - 1] + R, x, y - R);
+      line(x, cross[i - 1] + (i > 1 ? R : turn), x, y - R);
       marks.push(seg.length);
       if (x === left) { arc(x + R, y - R, Math.PI, Math.PI / 2); line(x + R, y, to - R, y); arc(to - R, y + R, -Math.PI / 2, 0); }
       else { arc(x - R, y - R, 0, Math.PI / 2); line(x - R, y, to + R, y); arc(to + R, y + R, -Math.PI / 2, -Math.PI); }
@@ -322,7 +331,7 @@
     };
     cuts = [0, ...marks.map(m => dist[Math.min(m, dist.length - 1)]), total];
     let seed = 5; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const drips = []; const falls = [], span = right - left - 2 * R, room = parseFloat(getComputedStyle(bends[0]).paddingTop) - hw;
+    const drips = []; const falls = [], span = right - left - 2 * R, room = parseFloat(getComputedStyle(bends[1]).paddingTop) - hw;
     cross.forEach((y, i) => {
       const from = i ? left + R + 20 * k : left + R, wide = i ? span - 40 * k : 0, n = i ? (W < 700 ? 3 : 4 + (i % 2)) : 0;
       let far = [0, 0], own = "";
@@ -344,24 +353,24 @@
     const sw = Math.max(8, 23 * k);
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.style.height = H + "px";
     const parts = cuts.slice(1).map((to, i) => `<path data-p="${i}" d="${piece(Math.max(0, cuts[i] - 4), to, false)}"/>`).join("") + drips.map(([i, d]) => `<g class="drips" data-p="${i}">${d}</g>`).join("") + `<path class="running"/>`;
-    svg.innerHTML = `<ellipse class="shade" fill="#4b1b9c" opacity=".3"/>${beside ? `<ellipse cx="${hb.left - from.left + hb.width * 0.6}" cy="${floor + 1}" rx="${hb.width * 0.5}" ry="${hb.width * 0.045}" fill="#4b1b9c" opacity=".3"/>` : ""}<ellipse class="cork-shade" fill="#4b1b9c" opacity="0"/><g class="under"></g><g stroke-linejoin="round"><g stroke="${RIM}" fill="${RIM}" stroke-width="${sw * 1.75}">${parts}</g><g stroke="${LINE}" fill="${LINE}" stroke-width="${sw}">${parts}</g><g fill="${INK}">${parts}</g></g><g fill="none" stroke="${SHINE}" stroke-width="${15 * k}" stroke-linecap="round" stroke-linejoin="round">${glints.map(g => `<path class="glint" d="${g[1]}"/>`).join("")}</g>${bottleArt}`;
+    svg.innerHTML = `<ellipse class="shade" fill="#4b1b9c" opacity=".3"/><ellipse cx="${bertX + hb.width * 0.6}" cy="${floor + 1}" rx="${hb.width * 0.5}" ry="${hb.width * 0.045}" fill="#4b1b9c" opacity=".3"/><ellipse class="cork-shade" fill="#4b1b9c" opacity="0"/><g class="under"></g><g stroke-linejoin="round"><g stroke="${RIM}" fill="${RIM}" stroke-width="${sw * 1.75}">${parts}</g><g stroke="${LINE}" fill="${LINE}" stroke-width="${sw}">${parts}</g><g fill="${INK}">${parts}</g></g><g fill="none" stroke="${SHINE}" stroke-width="${15 * k}" stroke-linecap="round" stroke-linejoin="round">${glints.map(g => `<path class="glint" d="${g[1]}"/>`).join("")}</g>${bottleArt}`;
     /* The bottle: tilt is 0 standing and 90 on its side. The ink inside it stays level, and the
        cork flies off to the left and lands where the ink is about to run over it. */
     const flask = $(".flask", svg), liquid = $(".liquid", flask), stopper = $(".cork", svg), shade = $(".shade", svg), corkShade = $(".cork-shade", svg);
     $(".under", svg).append(stopper);
     stand = a => {
       tilt = a;
-      const t = a / 90, set = `translate(${bx} ${floor}) scale(${kb}) rotate(${-a} -108 -4)`;
+      const t = a / 90, set = `translate(${bx + slide * t} ${floor}) scale(${kb}) rotate(${-a} -108 -4)`;
       flask.setAttribute("transform", set);
       liquid.setAttribute("transform", `rotate(${a} 0 -80) translate(0 ${-124 + 40 * t})`);
-      shade.setAttribute("cx", bx - 168 * kb * t); shade.setAttribute("cy", floor + 2 * kb);
+      shade.setAttribute("cx", bx + (slide - 168 * kb) * t); shade.setAttribute("cy", floor + 2 * kb);
       shade.setAttribute("rx", (124 + 26 * t) * kb); shade.setAttribute("ry", 13 * kb);
       if (cork <= 0) stopper.setAttribute("transform", set);
       else {
-        const c = Math.min(cork, 1), up = Math.sin(c * Math.PI) * 120;
-        corkShade.setAttribute("cx", bx - (190 + (small ? 210 : 330) * c) * kb); corkShade.setAttribute("cy", floor + ((small ? 0 : 74) + 32) * kb);
+        const c = Math.min(cork, 1), up = Math.sin(c * Math.PI) * (small ? 210 : 120), cx = small ? bx - 190 * kb + (bertX - 3 - bx + 190 * kb) * c : bx - (190 + 330 * c) * kb;      // on a phone it lands behind the bottle, by his foot
+        corkShade.setAttribute("cx", cx); corkShade.setAttribute("cy", floor + ((small ? 0 : 74) + 32) * kb);
         corkShade.setAttribute("rx", 36 * kb); corkShade.setAttribute("ry", 6 * kb); corkShade.setAttribute("opacity", 0.3 * c ** 3);
-        stopper.setAttribute("transform", `translate(${bx - (190 + (small ? 210 : 330) * c) * kb} ${floor - (170 * (1 - c) + up - (small ? 0 : 74 * c)) * kb}) scale(${kb}) rotate(${-50 - 400 * c}) translate(0 245)`);
+        stopper.setAttribute("transform", `translate(${cx} ${floor - (170 * (1 - c) + up - (small ? 0 : 74 * c)) * kb}) scale(${kb}) rotate(${-50 - 400 * c}) translate(0 245)`);
       }
     };
     stand(tilt);
@@ -388,10 +397,10 @@
     /* where the floating Bert should be for each height on the page: he crosses over
        while the crossing passes the middle of the screen */
     const pad = Math.min(innerHeight * 0.3, 300);
-    stops = [[cross[0] - 40, Math.min(90 * k, total)], [cross[0] + R * 0.9, dist[marks[0]]]];
+    stops = [[cross[0] - 40, Math.min(90 * k, total)], [cross[0] + turn * 0.9, dist[marks[0]]]];
     for (let i = 1; i < cross.length; i++) stops.push([cross[i] - pad, dist[marks[2 * i - 1]]], [cross[i] + pad, dist[Math.min(marks[2 * i], dist.length - 1)]]);
     stops.push([Math.max(poolTop, stops.at(-1)[0] + 60), total]);
-    startAt = dist[marks[0]] - R * 0.35;
+    startAt = dist[marks[0]] - turn * 0.35;
     /* and where the front of the ink should be: the same, but further down the screen */
     lead = [[cross[0], Math.min(cuts[1] + 160 * k, total)]];
     for (let i = 1; i < cross.length; i++) lead.push([cross[i] - 130, dist[marks[2 * i - 1]]], [cross[i] + 130, dist[Math.min(marks[2 * i], dist.length - 1)]]);
@@ -484,16 +493,16 @@
     if (tipped || !stand) return;
     if (calm.matches) { tipped = true; cork = 1; stand(90); reached = total; reveal(); aim(true); return; }
     const kick = $(".hero .bert");
-    const beside = innerWidth > 700, t0 = performance.now() + (beside ? 620 : 420);
+    const t0 = performance.now() + 620;
     kick.style.transformOrigin = "78% 97%";
-    if (beside) kick.animate([
+    kick.animate([
       { transform: "none", easing: "ease-in-out" },
       { transform: "rotate(-7deg)", offset: 0.42, easing: "cubic-bezier(.6,0,1,.7)" },              // winds up
       { transform: "rotate(9deg) translateX(-3%)", offset: 0.56, easing: "ease-out" },                // boots it
       { transform: "rotate(-3deg)", offset: 0.8, easing: "ease-in-out" }, { transform: "none" }], { duration: 1200 });
     const fall = t => {
       const p = (t - t0) / 560;
-      if (p < 0) { if (!beside) stand(Math.sin((t - t0) / 65) * 3); return requestAnimationFrame(fall); }   // on a phone it wobbles first
+      if (p < 0) return requestAnimationFrame(fall);
       const q = p - 1;
       cork = Math.max(0, (p - 0.5) * 1.15);
       stand(p < 1 ? 90 * (0.12 * Math.sqrt(p) + 0.88 * p ** 2.6) : q < 0.5 ? 90 - 11 * Math.sin(q / 0.5 * Math.PI) : q < 0.85 ? 90 - 4 * Math.sin((q - 0.5) / 0.35 * Math.PI) : 90);
